@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Contract Drafting and Freelancing | Elite Expert Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Elite Design Tokens */
+        :root {
+            --bg-white: #ffffff;
+            --bg-off-white: #fcfcfd;
+            --bg-gray: #f3f4f6;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --primary-navy: #0a1128;
+            --accent-gold: #c5a059;
+            --cta-emerald: #10b981;
+            --cta-hover: #059669;
+            --border-light: #e5e7eb;
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-float: 0 20px 40px -10px rgba(10, 17, 40, 0.15);
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-white); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a68442; }
+
+        /* Resets */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--bg-white); 
+            color: var(--text-main); 
+            line-height: 1.7; 
+            -webkit-font-smoothing: antialiased; 
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 { font-family: var(--font-heading); color: var(--primary-navy); line-height: 1.2; letter-spacing: -0.02em; }
+        .subtitle-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Layout */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 7rem 0; position: relative; }
+        .bg-navy { background-color: var(--primary-navy); color: var(--bg-white); }
+        .bg-navy h2, .bg-navy h3, .bg-navy h4 { color: var(--bg-white); }
+        .bg-navy .text-muted { color: #9ca3af; }
+
+        /* Images - Strict 16:9 Constraint (1920x1080) */
+        .img-16-9 {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            box-shadow: var(--shadow-float);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* FACULTY IMAGE FIX: Prevents faces from getting cut off */
+        .faculty-card .img-16-9 {
+            object-fit: contain; /* Ensures the whole face is visible */
+            background-color: #f59e0b; /* Matches Lawctopus Orange seamlessly */
+            padding: 0; /* Ensures no weird borders */
+        }
+
+        /* 3D Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98) rotateX(-5deg);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Buttons */
+        .btn { 
+            display: inline-flex; align-items: center; justify-content: center; 
+            padding: 1.1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem; 
+            transition: var(--transition); border: none; cursor: pointer; text-decoration: none; 
+        }
+        .btn-primary { 
+            background-color: var(--cta-emerald); color: white; 
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4); 
+        }
+        .btn-primary:hover { 
+            background-color: var(--cta-hover); 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 25px -5px rgba(16, 185, 129, 0.5); 
+        }
+        .btn-gold { background-color: transparent; border: 2px solid var(--accent-gold); color: var(--accent-gold); }
+        .btn-gold:hover { background-color: var(--accent-gold); color: var(--bg-white); }
+
+        /* Header */
+        header { 
+            position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.92); 
+            backdrop-filter: blur(16px); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); 
+            padding: 1rem 0; transition: var(--transition);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--primary-navy); }
+        .logo span { color: var(--accent-gold); }
+
+        /* Hero */
+        .hero { padding-top: 10rem; padding-bottom: 6rem; perspective: 1000px; background: radial-gradient(circle at top right, var(--bg-off-white), var(--bg-white)); }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 90%; }
+        
+        /* 3D Interactive Container */
+        .scene { perspective: 1200px; }
+        .hero-img-wrapper {
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Grids & Cards */
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+        .section-header h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+
+        .elite-card {
+            background: var(--bg-white); padding: 2.5rem; border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--shadow-sm);
+            transition: var(--transition); transform-style: preserve-3d;
+        }
+        .elite-card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: var(--shadow-float);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+        .bg-navy .elite-card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
+        .bg-navy .elite-card:hover { border-color: var(--accent-gold); }
+
+        .faculty-card { text-align: center; padding: 1.5rem; }
+        .faculty-card img { margin-bottom: 1.25rem; }
+        .faculty-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .faculty-card h4 { color: var(--accent-gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .faculty-card p { font-size: 0.85rem; }
+
+        /* Lists */
+        .check-list { list-style: none; }
+        .check-list li { position: relative; padding-left: 2rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 1.05rem; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-gold); font-weight: bold; font-size: 1.2rem; }
+        .bg-navy .check-list li { color: #d1d5db; }
+
+        /* Accordion */
+        .accordion-wrapper { max-width: 900px; margin: 0 auto; }
+        .accordion-item { border-bottom: 1px solid var(--border-light); overflow: hidden; transition: var(--transition); }
+        .bg-navy .accordion-item { border-bottom-color: rgba(255,255,255,0.1); }
+        .accordion-header {
+            width: 100%; text-align: left; padding: 2rem 0; background: none; border: none;
+            font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--primary-navy);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition);
+        }
+        .bg-navy .accordion-header { color: var(--bg-white); }
+        .accordion-header:hover { color: var(--accent-gold); padding-left: 10px; }
+        .accordion-icon { font-size: 1.5rem; transition: transform 0.4s ease; color: var(--accent-gold); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .accordion-inner { padding: 0 0 2rem 0; color: var(--text-muted); font-size: 1rem; }
+        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
+
+        /* Pricing Card */
+        .pricing-deck {
+            max-width: 600px; margin: 0 auto; background: var(--bg-white); border-radius: 24px;
+            padding: 4rem 3rem; text-align: center; border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-float); position: relative;
+        }
+        .deck-badge {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--accent-gold); color: var(--primary-navy); padding: 0.5rem 2rem;
+            border-radius: 50px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+        }
+        .price-strike { text-decoration: line-through; color: var(--text-muted); font-size: 1.25rem; font-weight: 500; }
+        .price-current { font-size: 4.5rem; font-weight: 800; color: var(--primary-navy); line-height: 1; margin: 0.5rem 0 2rem; }
+
+        /* Tables */
+        .table-responsive { overflow-x: auto; margin-top: 3rem; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
+        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-white); min-width: 700px; }
+        th, td { padding: 1.5rem; border-bottom: 1px solid var(--border-light); }
+        th { background: var(--bg-gray); font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+        tr:hover td { background: var(--bg-off-white); }
+
+        /* Mobile Sticky CTA */
+        .mobile-cta {
+            display: none; position: fixed; bottom: 0; width: 100%; background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px); padding: 1rem 1.5rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+            z-index: 1000; border-top: 1px solid var(--border-light); justify-content: space-between; align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .grid-2 { grid-template-columns: 1fr; }
+            .hero { padding-top: 8rem; text-align: center; }
+            .hero p { margin: 0 auto 2.5rem; }
+            .hero .btn { margin: 0 0.5rem; }
+            .scene { margin-top: 3rem; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 4rem 0; }
+            .mobile-cta { display: flex; }
+            body { padding-bottom: 85px; }
+            .pricing-deck { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elite Header -->
+    <header id="header">
+        <div class="container nav-container">
+            <div class="logo">Lawctopus<span>.</span></div>
+            <a href="#enroll" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Enroll Now</a>
+        </div>
+    </header>
+
+    <!-- 3D Hero Section -->
+    <section class="hero reveal">
+        <div class="container hero-grid">
+            <div style="z-index: 2;">
+                <span class="subtitle-eyebrow">Batch: July 1 – Dec 31 | Register by June 30</span>
+                <h1>Master Contract Drafting & Launch Your Legal Freelancing Career.</h1>
+                <p>Draft 24+ complex commercial agreements across 54 live sessions led by industry experts. Build an elite freelance portfolio on Upwork and save 4 years of your legal career in just 6 months.</p>
+                
+                <div>
+                    <a href="#enroll" class="btn btn-primary" style="margin-right: 1rem; margin-bottom: 1rem;">Secure Your Spot</a>
+                    <a href="#curriculum" class="btn btn-gold">Explore Curriculum</a>
+                </div>
+            </div>
+            
+            <div class="scene">
+                <!-- Vanilla JS applies 3D transform on mousemove here -->
+                <div class="hero-img-wrapper" id="hero-3d-element">
+                    <!-- New Premium Legal/Contract Hero Image -->
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1920&h=1080&fit=crop" alt="Corporate Contract Drafting & Signing" class="img-16-9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join (Elite Grid) -->
+    <section class="bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle-eyebrow">The Expert Advantage</span>
+                <h2>Why You Should Join This Course?</h2>
+                <p>A complete package for those serious about advancing their drafting skills and earning money through global freelance platforms.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="elite-card reveal delay-1">
+                    <h3>Draft 24+ Agreements</h3>
+                    <p>Develop drafting expertise in Real Estate, IPR, General Corporate, and International Contracts with hands-on guidance through 54 live training sessions.</p>
+                </div>
+                <div class="elite-card reveal delay-2">
+                    <h3>Top-Rated Freelancing</h3>
+                    <p>Get freelancing training from a top-rated Upwork contract expert, receive direct opportunities, and handle your first client confidently.</p>
+                </div>
+                <div class="elite-card reveal delay-3">
+                    <h3>Personalized Feedback</h3>
+                    <p>Draft 10 contracts and get detailed, individualized feedback on each. Use these fine-tuned contracts to instantly build your UpWork portfolio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9 Unique Elements -->
+    <section>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle-eyebrow">Course Architecture</span>
+                <h2>9 Unique Elements of the Online Course</h2>
+            </div>
+            <div class="grid-3">
+                <div class="elite-card reveal delay-1"><h3>1. Reading Resources</h3><p>Well-researched, practical & detailed modules (800+ pages).</p></div>
+                <div class="elite-card reveal delay-2"><h3>2. Weekly Live Sessions</h3><p>Intensive focus for the first 2 foundational months.</p></div>
+                <div class="elite-card reveal delay-3"><h3>3. Advanced Live Labs</h3><p>7-8 Live Sessions per month for the next 4 months.</p></div>
+                <div class="elite-card reveal delay-1"><h3>4. Faculty Mentorship</h3><p>Learn drafting clauses and agreements first-hand with our Faculty.</p></div>
+                <div class="elite-card reveal delay-2"><h3>5. Industry Experts</h3><p>Access 32+ hours of recorded lectures by top practitioners.</p></div>
+                <div class="elite-card reveal delay-3"><h3>6. International Scope</h3><p>Understanding International Contracts & Agreements.</p></div>
+                <div class="elite-card reveal delay-1"><h3>7. Career Building</h3><p>Monthly Freelancing & Networking Sessions to monetize skills.</p></div>
+                <div class="elite-card reveal delay-2"><h3>8. Practical Assignments</h3><p>Draft 9 types of complex agreements based on real scenarios.</p></div>
+                <div class="elite-card reveal delay-3"><h3>9. Personal Feedback</h3><p>Get detailed and individualized line-by-line feedback.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience & Impact -->
+    <section class="bg-gray">
+        <div class="container grid-2">
+            <div class="reveal">
+                <span class="subtitle-eyebrow">Outcomes</span>
+                <h2 style="margin-bottom: 2rem;">How Will This Course Help You?</h2>
+                <ul class="check-list">
+                    <li>Ace Law Firm internships and get freelance opportunities.</li>
+                    <li>Lawyers (0-4 years exp.) can earn additional income through drafting.</li>
+                    <li>Learn to network better, generate income, and master Upwork/Fiverr.</li>
+                    <li>Negotiate salaries, M&A transactions, and daily life deals confidently.</li>
+                    <li>Save 3-4 years of your legal career learning curve.</li>
+                    <li>Learn international agreements (arbitration rules, governing laws).</li>
+                    <li>Draft website terms and conditions for the digital world.</li>
+                    <li>Master 24+ most in-demand agreements in India.</li>
+                    <li>Create standout CVs and cover letters for top-tier jobs.</li>
+                </ul>
+            </div>
+            <div class="reveal delay-2">
+                <span class="subtitle-eyebrow">Who is this for?</span>
+                <h2 style="margin-bottom: 2rem;">Who Can Enroll?</h2>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+                    <span style="padding: 0.5rem 1.5rem; background: var(--bg-white); border: 1px solid var(--border-light); border-radius: 50px; font-weight: 600;">Law Students</span>
+                    <span style="padding: 0.5rem 1.5rem; background: var(--bg-white); border: 1px solid var(--border-light); border-radius: 50px; font-weight: 600;">Young Lawyers</span>
+                    <span style="padding: 0.5rem 1.5rem; background: var(--bg-white); border: 1px solid var(--border-light); border-radius: 50px; font-weight: 600;">Academicians</span>
+                    <span style="padding: 0.5rem 1.5rem; background: var(--bg-white); border: 1px solid var(--border-light); border-radius: 50px; font-weight: 600;">Freelancing Enthusiasts</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&h=1080&fit=crop" alt="Corporate Professionals" class="img-16-9">
+            </div>
+        </div>
+    </section>
+
+    <!-- Elite AI Section (Dark Mode) -->
+    <section class="bg-navy">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle-eyebrow">Future-Proofing</span>
+                <h2>Building AI-Ready Legal Careers</h2>
+                <p class="text-muted">AI is fast becoming a core professional skill. We teach you to use it responsibly and ethically across legal research, drafting, and career development.</p>
+            </div>
+            <div class="grid-3">
+                <div class="elite-card reveal delay-1">
+                    <h3>1. LIVE AI Sessions</h3>
+                    <p>Regular sessions (60-90 mins) by credible AI platforms like Indian Kanoon (Prism) & Jurisphere on real legal work use cases.</p>
+                </div>
+                <div class="elite-card reveal delay-2">
+                    <h3>2. 4-Hour Recorded Workshop</h3>
+                    <p>Covers AI for Legal Research, Argumentation, Contract Drafting, and Technology & Ethics behind AI in Law.</p>
+                </div>
+                <div class="elite-card reveal delay-3">
+                    <h3>3. Complimentary Tool Access</h3>
+                    <p>Every learner gets 1-month complimentary access to Indian Kanoon’s AI tool (Prism) for faster research and drafting.</p>
+                </div>
+                <div class="elite-card reveal delay-1">
+                    <h3>4. AI Guidance from Mentors</h3>
+                    <p>Faculty actively discusses how AI can be used to improve corporate law, litigation, IPR, and tech law drafting.</p>
+                </div>
+                <div class="elite-card reveal delay-2" style="grid-column: span auto;">
+                    <h3>5. 31-page AI Prompts eBook</h3>
+                    <p>An exclusive library of ready-to-use prompts for Contract Drafting, Litigation, IPR, Corporate Law, and Legal Careers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Curriculum & Career Support Accordion -->
+    <section id="curriculum">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle-eyebrow">The Blueprint</span>
+                <h2>Structure of this Course</h2>
+                <p>Click to expand the month-by-month curriculum, including our intensive Career & Placement Support modules.</p>
+            </div>
+            
+            <div class="accordion-wrapper reveal delay-1">
+                
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 1: Drafting of Essential Clauses of a Contract <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (25):</strong> What is a contract, essential features, pre-contractual instruments, definition clause, territory, reps & warranties, force majeure, jurisdiction, conditions precedent.<br><br>
+                            <strong>Live Sessions (4):</strong> Skeleton of a contract, introductory clauses, operative clauses, boilerplate clauses, Networking Skills 1.<br><br>
+                            <strong>Reading:</strong> Theories of Contract Law, Preliminary Terms, Operative & Boilerplate Clauses.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 2: Execution Formalities and Basic Negotiation <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (18):</strong> Allocation of costs, role of witnesses, drafting Employment Agreement, SLA, NDA. Intro to Negotiation, core concepts, mindset, steps involved.<br><br>
+                            <strong>Live Sessions (4):</strong> Stamp Duty, Registration, Contract Lab, Negotiation Table Exercise, Oral Assignment Feedback.<br><br>
+                            <strong>Reading:</strong> Execution Formalities, Key Commercial Contracts.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 3: International Agreements & Advanced Negotiation <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (15):</strong> International commercial contracts, governing law/jurisdiction, Loan Agreement, NDA, mindset of effective negotiator, Mock SLA negotiation.<br><br>
+                            <strong>Live Sessions (8):</strong> International contracts & e-contracts, Live drafting (Employment, NDA, SLA), 2 Sessions on Negotiation Skills, Networking Skills 2, Freelancing Session 1.<br><br>
+                            <strong>Reading:</strong> International Commercial Contracts, Drafts of NDA, SLA, Negotiation techniques.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 4: Intellectual Property, Tech Agreements & Website Terms <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (13):</strong> Trademark Licensing/Assignment, Patent/Copyright Licensing, Joint Venture IP, E-commerce T&C, Terms of Use, Return & Refund Policy, Privacy Policy.<br><br>
+                            <strong>Live Sessions (8):</strong> Live drafting of all IP agreements, SAAS Agreement, Website Terms, Privacy & Refund Policies. Networking Skills 3, Freelancing Session 2.<br><br>
+                            <strong>Reading:</strong> All corresponding agreement drafts and tech terms.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 5: Real Estate Agreements <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (4) & Live Sessions (6):</strong>
+                            <ul style="margin-top: 0.5rem; margin-bottom: 0.5rem; padding-left: 1.5rem;">
+                                <li>Introduction and live drafting of Sale Deed, Leave and License Agreement, Power of Attorney, Franchisee Agreement.</li>
+                            </ul>
+                            <strong>Networking Skills 4 & Freelancing Session 3.</strong><br><br>
+                            <strong>Reading Resources:</strong> 
+                            <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.5rem;">
+                                <li>Drafts of Sale Deed, Leave and License, Power of Attorney, Franchisee Agreement.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Month 6: Business and Commercial Agreements <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <strong>Recorded Lectures (8) & Live Sessions (6):</strong>
+                            <ul style="margin-top: 0.5rem; margin-bottom: 1rem; padding-left: 1.5rem;">
+                                <li>Sports Sponsorship, Shareholders Agreement, Share Purchase & Subscription, Partnership Agreement, Joint Venture.</li>
+                            </ul>
+                            <strong>Reading Resources:</strong>
+                            <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.5rem;">
+                                <li>Drafts of Business Transfer Agreement and all commercial contracts covered.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" style="color: var(--cta-emerald);">Career & Placement Support + Freelancing Modules <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <h4 style="color: var(--primary-navy); margin-bottom:1rem;">Freelancing Modules:</h4>
+                            <ul class="check-list" style="margin-bottom: 2rem;">
+                                <li>Drafting CVs and Cover Letters that secure jobs/internships.</li>
+                                <li>Build an excellent LinkedIn Profile with live feedback.</li>
+                                <li>Master UpWork and Fiverr for Freelancing (legal research, drafting).</li>
+                                <li>Learn networking and negotiation skills for salaries and clients.</li>
+                            </ul>
+                            <h4 style="color: var(--primary-navy); margin-bottom:1rem;">4 Pillars of Placement Support:</h4>
+                            <ul class="check-list">
+                                <li><strong>1. Skill Building:</strong> 22 Live Sessions on CVs, Cover Letters, Networking, and Subject-Specific Strategies.</li>
+                                <li><strong>2. Opportunities Sharing:</strong> Exclusive WhatsApp Groups for Internships, Jobs, and Freelancing.</li>
+                                <li><strong>3. Dedicated Support:</strong> Sharing profiles with partner organisations.</li>
+                                <li><strong>4. One-on-One Coaching:</strong> Bi-monthly 30-45 min sessions with LLS founders and faculty.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty & Career Cell (15 Members with precise Object-Fit Logic) -->
+    <section class="bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="subtitle-eyebrow">The Mentors</span>
+                <h2>Course Developers & Faculty (15 Experts)</h2>
+                <p>Learn directly from a massive panel of partners, senior counsels, and top-rated global freelancers.</p>
+            </div>
+            
+            <div class="grid-4">
+                <div class="elite-card faculty-card reveal">
+                    <img src="Shashank Sardesai.webp" alt="Shashank Sardesai" class="img-16-9">
+                    <h3>Shashank Sardesai</h3><h4>Co-founder, EverTrust</h4><p>Ex-Wadia Ghandy. Expert in NDAs, leases, service agreements.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-1">
+                    <img src="Akanksha Mishra.webp" alt="Akanksha Mishra" class="img-16-9">
+                    <h3>Akanksha Mishra</h3><h4>Head, LLS</h4><p>Counsel for startups & PSUs (BHEL). Taught 1500+ learners.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-2">
+                    <img src="Pranjal Doshi.webp" alt="Pranjal Doshi" class="img-16-9">
+                    <h3>Pranjal Doshi</h3><h4>Associate, Walker Morris LLP</h4><p>Ex-Trilegal/Khaitan. M&A and private equity specialist.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-3">
+                    <img src="Arunima Jha.webp" alt="Arunima Jha" class="img-16-9">
+                    <h3>Arunima Jha</h3><h4>Head Legal, Omnicom</h4><p>Ex-BookMyShow. Expert in media, privacy, and data security.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal">
+                    <img src="Adv. Jaibatruka Mohanta.webp" alt="Adv. Jaibatruka Mohanta" class="img-16-9">
+                    <h3>Adv. Jaibatruka Mohanta</h3><h4>Research Assoc, NLSIU</h4><p>Advises Govt of India on Criminal Law reforms & Procurement.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-1">
+                    <img src="H. B Keshava.webp" alt="H. B Keshava" class="img-16-9">
+                    <h3>H. B Keshava</h3><h4>Managing Attorney</h4><p>IPR advisory firm based in Pune. Guest faculty at NLC.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-2">
+                    <img src="Mr. Gourav Mohanty.webp" alt="Gourav Mohanty" class="img-16-9">
+                    <h3>Gourav Mohanty</h3><h4>Advocate, Bombay HC</h4><p>Ex-Senior Assoc SAM. Gold medalist SLS Pune.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-3">
+                    <img src="Anup Menon V.webp" alt="Anup Menon V" class="img-16-9">
+                    <h3>Anup Menon V</h3><h4>Top-Rated UpWork Pro</h4><p>Senior Legal Counsel. International tech/corporate sector.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal">
+                    <img src="Mr. Tanuj Kalia.webp" alt="Tanuj Kalia" class="img-16-9">
+                    <h3>Tanuj Kalia</h3><h4>Founding CEO, Lawctopus</h4><p>Author 'Law as a Career'. ICF-certified coach & negotiator.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-1">
+                    <img src="Mr. Bhumesh Verma.webp" alt="Bhumesh Verma" class="img-16-9">
+                    <h3>Bhumesh Verma</h3><h4>Managing Partner</h4><p>Corp Comm Legal. Ex-Partner Khaitan & Co. 25+ yrs exp.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-2">
+                    <img src="Shayonee Dasgupta.webp" alt="Shayonee Dasgupta" class="img-16-9">
+                    <h3>Shayonee Dasgupta</h3><h4>Lead Researcher</h4><p>Ex-SAM & Trilegal. Consultant at IDIA.</p>
+                </div>
+                
+                <div class="elite-card faculty-card reveal delay-3">
+                    <img src="Debanshu Khettry.webp" alt="Debanshu Khettry" class="img-16-9">
+                    <h3>Debanshu Khettry</h3><h4>Founder, SILC</h4><p>Angel Investor & Corporate Lawyer (Leslie and Khettry).</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 5rem;" class="reveal">
+                <span class="subtitle-eyebrow">Support System</span>
+                <h3 style="margin-bottom: 2rem; font-size: 2rem;">Career Advancement Cell Coordinators</h3>
+                <div class="grid-3">
+                    <div class="elite-card faculty-card">
+                        <img src="Saloni Sahu.webp" alt="Saloni Sahu" class="img-16-9">
+                        <h3>Saloni Sahu</h3><h4>Manager, Career Cell</h4><p>Outreach and Recruitment Manager.</p>
+                    </div>
+                    
+                    <div class="elite-card faculty-card">
+                        <img src="Anup Menon V.webp" alt="Anup Menon V - Coordinator" class="img-16-9">
+                        <h3>Anup Menon V</h3><h4>Top-Rated Freelancer</h4><p>Coaches on global freelance operations & profiles.</p>
+                    </div>
+                    
+                    <div class="elite-card faculty-card">
+                        <img src="Mr. Tanuj Kalia.webp" alt="Tanuj Kalia - Coordinator" class="img-16-9">
+                        <h3>Tanuj Kalia</h3><h4>Founding CEO</h4><p>Provides bi-monthly 1-on-1 career coaching.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+        <div class="container reveal">
+            <div class="section-header">
+                <span class="subtitle-eyebrow">Find your fit</span>
+                <h2>Comparison of the 2 Courses</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>2-Month Course (Drafting & Negotiation)</th>
+                            <th>6-Month Expert Course (Drafting & Freelancing)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Goal</strong></td><td>Begin to master contract drafting</td><td>Become an expert + start earning as a freelancer</td></tr>
+                        <tr><td><strong>Total Live Classes</strong></td><td>8</td><td>55</td></tr>
+                        <tr><td><strong>Price</strong></td><td>Rs. 7,999</td><td>Rs. 60,000 – Rs. 24,999/-</td></tr>
+                        <tr><td><strong>Live Lectures</strong></td><td>Weekly for 2 months</td><td>Weekly (First 2 mos) + 7-8/mo (Next 4 mos)</td></tr>
+                        <tr><td><strong>Eligibility</strong></td><td>Fundamentals seekers</td><td>Scratch to expert level draftsmen</td></tr>
+                        <tr><td><strong>Time Commitment</strong></td><td>4-6 hours/week</td><td>5-7 hours/week</td></tr>
+                        <tr><td><strong>Compulsory Assignments</strong></td><td>2 assignments</td><td>17 assignments (10 drafting + 7 freelancing/CV)</td></tr>
+                        <tr><td><strong>Reading Modules</strong></td><td>202 pages</td><td>800 pages</td></tr>
+                        <tr><td><strong>Duration of Record Lectures</strong></td><td>8 hours 38 minutes</td><td>32 hours 3 minutes</td></tr>
+                        <tr><td><strong>Negotiation Module</strong></td><td>Fundamentals</td><td>Expert-level</td></tr>
+                        <tr><td><strong>Career / Networking Sessions</strong></td><td>NO</td><td>YES (4 Freelancing + 4 Networking)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing, Guarantee & FAQ -->
+    <section id="enroll" class="bg-gray">
+        <div class="container">
+            <div class="pricing-deck reveal">
+                <div class="deck-badge">Register by June 30!</div>
+                <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">6-Month Expert-Level Course</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Mastering Contract Drafting and Freelancing</p>
+                
+                <div class="price-strike">Rs. 60,000</div>
+                <div class="price-current">Rs. 24,999/-</div>
+                
+                <div style="text-align: left; background: rgba(197, 160, 89, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 2.5rem; border: 1px solid rgba(197, 160, 89, 0.3);">
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary-navy);">Add-on Benefits:</h4>
+                    <ul class="check-list" style="font-size: 0.95rem;">
+                        <li>Completion & Merit certificates issued by LLS.</li>
+                        <li>Free access to premium webinars on contract drafting.</li>
+                        <li>LLS alumni groups for exclusive jobs/discounts.</li>
+                    </ul>
+                </div>
+                
+                <a href="#" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1.25rem;">Secure Your Seat Now</a>
+            </div>
+
+            <!-- Refund Section -->
+            <div class="elite-card reveal" style="max-width: 800px; margin: 4rem auto 0; text-align: left; background: var(--bg-white);">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1920&h=1080&fit=crop" alt="Guarantee Security Seal" class="img-16-9" style="width: 140px; margin: 0 auto; object-fit: cover; background: none;">
+                </div>
+                
+                <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.8rem;">100% Money Back Guarantee</h3>
+                <p style="text-align: center; margin-bottom: 2.5rem; color: var(--text-muted);">If you complete the course "sincerely" and feel it didn't add value, we’ll refund 100% of your fee; no questions asked.</p>
+                
+                <div class="grid-2" style="gap: 2rem; align-items: start;">
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">Eligibility Criteria:</h4>
+                        <ul class="check-list" style="font-size: 0.95rem;">
+                            <li>Attend at least 66% of live classes (video ON).</li>
+                            <li>Submit all assignments and receive a passing grade (one extra attempt provided).</li>
+                            <li>Email within 10 days after course ends.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">How to Claim Your Refund:</h4>
+                        <ol style="font-size: 0.95rem; color: var(--text-muted); padding-left: 1.25rem; line-height: 1.8;">
+                            <li>Send email to <strong style="color:var(--primary-navy);">support@lawctopus.com</strong> within 10 days.</li>
+                            <li>We'll review and reply within 5 days.</li>
+                            <li>Refund processed within 10 working days.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQs -->
+            <div style="text-align: center; margin-top: 6rem;" class="reveal">
+                <h2>Questions?</h2>
+                <p style="font-size: 1.15rem; color: var(--text-muted); margin-top: 1rem;">If you have any queries regarding the course, please send an email to <br><a href="mailto:courses@lawctopus.com" style="color: var(--accent-gold); font-weight: 700; border-bottom: 1px solid var(--accent-gold);">courses@lawctopus.com</a> and we will get back to you within 24 hours!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--primary-navy); padding: 4rem 0 3rem; color: #9ca3af; text-align: center; border-top: 5px solid var(--accent-gold);">
+        <div class="container">
+            <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: white; margin-bottom: 1rem;">Lawctopus<span style="color: var(--accent-gold);">.</span></div>
+            <p>© 2026 Lawctopus Law School. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-cta">
+        <div>
+            <div style="font-weight: 800; color: var(--primary-navy); font-size: 1.3rem;">Rs. 24,999/-</div>
+            <div style="font-size: 0.75rem; color: #ef4444; font-weight: 700; text-transform: uppercase;">Register by June 30</div>
+        </div>
+        <a href="#enroll" class="btn btn-primary" style="padding: 0.8rem 1.8rem;">Enroll Now</a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Accordion Logic
+            const accordions = document.querySelectorAll('.accordion-header');
+            accordions.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const content = this.nextElementSibling;
+                    const isActive = item.classList.contains('active');
+                    
+                    document.querySelectorAll('.accordion-item').forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.accordion-content').style.maxHeight = null;
+                    });
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Intersection Observer (Scroll Reveals)
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 3D Tilt Effect on Hero Image
+            const heroScene = document.querySelector('.scene');
+            const heroImgWrapper = document.getElementById('hero-3d-element');
+
+            if(heroScene && heroImgWrapper) {
+                heroScene.addEventListener('mousemove', (e) => {
+                    const rect = heroScene.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top;  
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+                    
+                    heroImgWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                heroScene.addEventListener('mouseleave', () => {
+                    heroImgWrapper.style.transform = 'rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                    heroImgWrapper.style.transition = 'transform 0.5s ease-out';
+                });
+                
+                heroScene.addEventListener('mouseenter', () => {
+                    heroImgWrapper.style.transition = 'transform 0.1s ease-out';
+                });
+            }
+            
+            // Header Shadow on Scroll
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
+                } else {
+                    header.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
